@@ -822,7 +822,7 @@ function renderScore(res){
   SECS.forEach(s=>{
     const got = Math.round(secGot[s.id] * 100) / 100;
     const w = Math.max(0, Math.min(100, got / s.max * 100));
-    bars += '<div class="bar"><span>' + s.name + '</span><span>' + fmtPts(got) + ' / ' + s.max + '</span>' +
+    bars += '<div class="bar"><span>' + s.name + '</span><span dir="ltr">' + fmtPts(got) + ' / ' + s.max + '</span>' +
             '<div class="track' + (w < 50 ? ' low' : '') + '"><i style="width:' + w + '%"></i></div></div>';
   });
   $('bars').innerHTML = bars;
