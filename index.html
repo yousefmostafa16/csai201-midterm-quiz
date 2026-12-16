@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080a10">
+<title>CSAI201 · ميدتيرم Data Structures — حل ودرجة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080a10; --bg2:#0b0e16; --card:#11151f; --card2:#0d1119; --line:#232b3c;
+  --txt:#e9edf6; --dim:#98a2b8; --dim2:#6d7688;
+  --acc:#8b7cff; --acc2:#5ad1ff; --ok:#37d99a; --bad:#ff6b81; --warn:#ffc857;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 50% -10%,#141a2c 0%,var(--bg) 55%) no-repeat,var(--bg);
+  color:var(--txt); font-family:var(--sans); font-size:16px; line-height:1.7;
+  -webkit-text-size-adjust:100%; text-rendering:optimizeLegibility;
+  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left}
+code,.mono{font-family:var(--mono)}
+a{color:var(--acc2)}
+
+/* ---------- header ---------- */
+.top{padding:26px 2px 14px;text-align:center}
+.kicker{font-size:12.5px;letter-spacing:.14em;color:var(--dim2);text-transform:uppercase}
+h1{font-size:clamp(21px,6vw,28px);margin:8px 0 6px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--dim);font-size:14px;margin:0}
+.metaline{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:12.5px;color:var(--dim);background:#0e1220;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.chip b{color:var(--txt);font-weight:600}
+
+/* ---------- sections ---------- */
+.sec{margin:26px 0 0}
+.sech{display:flex;align-items:center;gap:10px;margin:0 2px 12px}
+.sech h2{font-size:17px;margin:0;font-weight:600}
+.sech .tag{font-size:11.5px;letter-spacing:.08em;color:#c9c2ff;background:#1b1733;border:1px solid #322a5c;border-radius:6px;padding:2px 7px}
+.sech .pts{margin-inline-start:auto;font-size:12.5px;color:var(--dim);white-space:nowrap}
+.part{margin:20px 0 0}
+.parth{display:flex;align-items:baseline;gap:9px;margin:0 2px 10px}
+.parth h3{font-size:15.5px;margin:0;font-weight:600;color:#dfe4f1}
+.parth .pts{margin-inline-start:auto;font-size:12px;color:var(--dim2);white-space:nowrap}
+.note{font-size:13px;color:var(--dim);margin:0 2px 12px}
+
+/* ---------- cards ---------- */
+.q{background:linear-gradient(180deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin:0 0 12px}
+.qh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.num{font-family:var(--mono);font-size:12px;color:#c9c2ff;background:#1b1733;border:1px solid #322a5c;border-radius:7px;padding:1px 7px;min-width:26px;text-align:center}
+.marks{margin-inline-start:auto;font-size:11.5px;color:var(--dim2)}
+.qt{margin:0 0 10px;font-size:15px;color:#eef1f8}
+.qt .en{font-size:14.5px}
+
+/* options */
+.opts{display:grid;gap:7px}
+.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);background:#0b0f18;border-radius:10px;padding:9px 11px;cursor:pointer;font-size:14.5px;line-height:1.55;transition:border-color .15s,background .15s}
+.opt input{appearance:none;-webkit-appearance:none;width:17px;height:17px;min-width:17px;margin:3px 0 0;border:1.5px solid #3a4560;border-radius:50%;background:#0b0f18;position:relative;cursor:pointer}
+.opt input:checked{border-color:var(--acc)}
+.opt input:checked::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--acc)}
+.opt:has(input:checked){border-color:#4b3fa0;background:#151233}
+.opt.en{direction:ltr;text-align:left}
+.opt.en .ltr{display:inline}
+.opt .k{font-family:var(--mono);font-size:12.5px;color:var(--dim);min-width:15px}
+.rn{font-family:var(--mono);font-size:12.5px;color:var(--dim2)}
+.opt.correct{border-color:#1f6f52;background:#0d1f19}
+.opt.wrong{border-color:#7a2b39;background:#1f0f14}
+.opt.correct .k{color:var(--ok)}
+.opt.wrong .k{color:var(--bad)}
+
+/* code */
+pre{margin:0 0 12px;background:#070a11;border:1px solid #1b2231;border-radius:10px;padding:12px 13px;overflow-x:auto;direction:ltr;text-align:left}
+pre code{font-family:var(--mono);font-size:12.6px;line-height:1.62;color:#cfd8ea;white-space:pre;display:block}
+pre::-webkit-scrollbar{height:7px}
+pre::-webkit-scrollbar-thumb{background:#242e42;border-radius:4px}
+
+/* inputs */
+.field{margin:0 0 12px}
+.flabel{display:flex;align-items:baseline;gap:8px;font-size:13.5px;color:#cfd6e6;margin:0 0 6px}
+.flabel .p{margin-inline-start:auto;font-size:11.5px;color:var(--dim2);white-space:nowrap}
+.fhint{display:block;font-size:12px;color:var(--dim2);margin-top:5px}
+textarea,input[type=text],select{
+  width:100%;background:#0a0e17;border:1px solid var(--line);border-radius:10px;color:var(--txt);
+  font-family:var(--mono);font-size:13.5px;padding:10px 11px;line-height:1.6;
+}
+textarea{resize:vertical;min-height:52px}
+textarea.rtl-in{font-family:var(--sans)}
+select{font-family:var(--sans);font-size:14px;appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#7d879c 50%),linear-gradient(135deg,#7d879c 50%,transparent 50%);
+  background-position:calc(0% + 15px) calc(50% + 1px),calc(0% + 20px) calc(50% + 1px);
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-left:34px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#4b3fa0;box-shadow:0 0 0 3px rgba(139,124,255,.12)}
+.field.ok textarea,.field.ok input[type=text],.field.ok select{border-color:#1f6f52}
+.field.no textarea,.field.no input[type=text],.field.no select{border-color:#7a2b39}
+
+/* queue rows */
+.qrow{border:1px solid var(--line);border-radius:11px;padding:11px;margin:0 0 10px;background:#0b0f18}
+.qrow .rh{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:14px}
+.qrow .rh .op{font-family:var(--mono);font-size:13px;color:#c9c2ff}
+.qrow .rh .sc{margin-inline-start:auto;font-size:11.5px;color:var(--dim2)}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;margin-top:8px}
+.grid3 .lab{font-size:11.5px;color:var(--dim2);margin-bottom:4px;display:block}
+.grid3 input,.grid3 select{padding:8px 9px;font-size:13px}
+.init{font-size:12.5px;color:var(--dim);font-family:var(--mono);direction:ltr;text-align:left}
+
+/* feedback */
+.fb{display:none;margin-top:9px;font-size:13.5px;border-radius:9px;padding:9px 11px;line-height:1.65}
+.fb.show{display:block}
+.fb.good{background:#0d1f19;border:1px solid #1f6f52;color:#b6f0d5}
+.fb.bad{background:#1a0f14;border:1px solid #5c2431;color:#ffd4dc}
+.fb .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.fb .k{color:var(--dim)}
+.fb .v{font-family:var(--mono);font-size:12.8px;direction:ltr;text-align:left;background:#0a0e17;border:1px solid #24304a;border-radius:6px;padding:2px 7px;word-break:break-word}
+.fb .why{margin-top:6px;color:#e3e8f4;font-family:var(--sans)}
+.fx{direction:ltr;unicode-bidi:isolate;font-family:var(--mono);font-size:12.7px;color:#d6e2ff}
+.miss .fx{font-size:12.4px;color:#c9d6f2}
+.fb .earn{float:left;direction:ltr;font-size:12px;color:var(--dim)}
+
+/* score */
+#result{display:none;margin:30px 0 0}
+#result.show{display:block}
+.scorecard{background:linear-gradient(160deg,#161a2e 0%,#0d1119 70%);border:1px solid #2b3350;border-radius:16px;padding:20px 16px;text-align:center}
+.scorecard .big{font-family:var(--mono);font-size:44px;font-weight:500;line-height:1.1;letter-spacing:-.02em}
+.scorecard .big small{font-size:17px;color:var(--dim)}
+.scorecard .pct{color:var(--dim);font-size:14px;margin-top:2px}
+.scorecard .verdict{font-size:15.5px;margin-top:12px;color:#e6eaf6}
+.bars{margin:16px 0 0;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:13px;color:#cfd6e6}
+.track{grid-column:1/-1;height:6px;background:#0a0e17;border:1px solid #1e2536;border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px}
+.track.low i{background:linear-gradient(90deg,#b44a5e,#ff6b81)}
+.miss{margin:10px 0 0;border-top:1px solid var(--line);padding-top:12px;text-align:right}
+.miss h4{margin:0 0 8px;font-size:14px;font-weight:600;color:#ffd4dc}
+.miss ol{margin:0;padding-inline-start:18px;font-size:13.5px;color:#dbe1ef}
+.miss li{margin:0 0 8px}
+.miss li .lbl{font-weight:600;color:#fff}
+.miss li .why{color:var(--dim);font-size:12.8px;display:block}
+
+/* sticky bar */
+.dock{position:fixed;inset-inline:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(8,10,16,0) 0%,rgba(8,10,16,.92) 34%,#080a10 100%);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:20}
+.dock .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.btn{flex:1;appearance:none;border:1px solid #4b3fa0;background:linear-gradient(180deg,#7c6cf5,#5b4bd6);color:#fff;font-family:var(--sans);
+  font-size:15.5px;font-weight:600;border-radius:12px;padding:13px 16px;cursor:pointer;box-shadow:0 6px 20px rgba(91,75,214,.28)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{flex:0 0 auto;background:#0e1220;border-color:var(--line);color:#cfd6e6;box-shadow:none;font-weight:500;padding:13px 14px;font-size:14px}
+.prog{font-size:12px;color:var(--dim2);text-align:center;margin-bottom:6px}
+.prog b{color:#cfd6e6;font-weight:600}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim2);margin:10px 2px 0}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:5px;vertical-align:1px}
+footer{margin:30px 0 0;text-align:center;font-size:12px;color:var(--dim2)}
+@media (max-width:400px){
+  .grid3{grid-template-columns:1fr 1fr;}
+  .grid3 .st{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <div class="kicker">CSAI 201 · Data Structures</div>
+  <h1>ميدتيرم — حل الورقة وطلع درجتك</h1>
+  <p class="sub">نفس أسئلة ورقة الميدتيرم، بنفس الترتيب. جاوب، واضغط «صحّح» تشوف درجتك من 30.</p>
+  <div class="metaline">
+    <span class="chip"><b>30</b> درجة</span>
+    <span class="chip"><b>10</b> سؤال MCQ</span>
+    <span class="chip"><b>5</b> أسئلة كود</span>
+    <span class="chip">شرح لكل غلطة من الأوراق</span>
+  </div>
+</div>
+
+<!-- ================= QUESTION 1 ================= -->
+<section class="sec" id="sec1">
+  <div class="sech">
+    <span class="tag">Question 1</span>
+    <h2>Multiple-choice questions</h2>
+    <span class="pts">5 نقاط</span>
+  </div>
+  <p class="note">اختار إجابة واحدة لكل سؤال. <span class="ltr">0.5</span> درجة لكل سؤال.</p>
+
+  <article class="q">
+    <div class="qh"><span class="num">1</span><span class="marks">0.5</span></div>
+    <p class="qt"><span class="ltr">What is the complexity of deleting the last element of a singly-linked list without a tail reference?</span></p>
+    <div class="opts">
+      <label class="opt en"><input type="radio" name="m1" value="A"><span class="k">A</span><span class="ltr">O(1)</span></label>
+      <label class="opt en"><input type="radio" name="m1" value="B"><span class="k">B</span><span class="ltr">O(log n)</span></label>
+      <label class="opt en"><input type="radio" name="m1" value="C"><span class="k">C</span><span class="ltr">O(n)</span></label>
+      <label class="opt en"><input type="radio" name="m1" value="D"><span class="k">D</span><span class="ltr">None of the previous</span></label>
+    </div>
+    <div class="fb" id="fb_m1"></div>
+  </article>
+
+  <article class="q">
+    <div class="qh"><span class="num">2</span><span class="marks">0.5</span></div>
+    <p class="qt">Consider the function <span class="ltr">replace(int i, int newData)</span> in the list ADT. It replaces the data in the element at position <span class="ltr">i</span> with <span class="ltr">newData</span>. On which list implementation does <span class="ltr">replace</span> run faster?</p>
+    <div class="opts">
+      <label class="opt en"><input type="radio" name="m2" value="A"><span class="k">A</span><span class="ltr">Arrays</span></label>
+      <label class="opt en"><input type="radio" name="m2" value="B"><span class="k">B</span><span class="ltr">Singly-linked lists</span></label>
+      <label class="opt en"><input type="radio" name="m2" value="C"><span class="k">C</span><span class="ltr">Stacks</span></label>
+      <label class="opt en"><input type="radio" name="m2" value="D"><span class="k">D</span><span class="ltr">Doubly-linked lists</span></label>
+    </div>
+    <div class="fb" id="fb_m2"></div>
+  </article>
+
+  <article class="q">
+    <div class="qh"><span class="num">3</span><span class="marks">0.5</span></div>
+    <p class="qt">Which of the following stack operations take more than <span class="ltr">O(1)</span> time in the worst case?</p>
+    <div class="opts">
+      <label class="opt en"><input type="radio" name="m3" value="A"><span class="k">A</span><span class="ltr">Peek</span></label>
+      <label class="opt en"><input type="radio" name="m3" value="B"><span class="k">B</span><span class="ltr">Push</span></label>
+      <label class="opt en"><input type="radio" name="m3" value="C"><span class="k">C</span><span class="ltr">Pop</span></label>
+      <label class="opt en"><input type="radio" name="m3" value="D"><span class="k">D</span><span class="ltr">None of the previous</span></label>
+    </div>
+    <div class="fb" id="fb_m3"></div>
+  </article>
+
+  <article class="q">
+    <div class="qh"><span class="num">4</span><span class="marks">0.5</span></div>
+    <p class="qt">After performing the following operations on a stack, what does the final stack look like?</p>
+    <pre><code>push(10); push(20); pop(); peek(); push(40);
+push(20); peek(); peek(); pop();</code></pre>
+    <div class="opts">
+      <label class="opt en"><input type="radio" name="m4" value="A"><span class="k">A</span><span class="ltr">10 40 10</span></label>
+      <label class="opt en"><input type="radio" name="m4" value="B"><span class="k">B</span><span class="ltr">40 10</span></label>
+      <label class="opt en"><input type="radio" name="m4" value="C"><span class="k">C</span><span class="ltr">20 40</span></label>
+      <label class="opt en"><input type="radio" name="m4" value="D"><span class="k">D</span><span class="ltr">None of the previous</span></label>
+    </div>
+    <div class="fb" id="fb_m4"></div>
+  </article>
+
+  <article class="q">
+    <div class="qh"><span class="num">5</span><span class="marks">0.5</span></div>
+    <p class="qt">The algorithm that uses a stack to check whether an input string of length <span class="ltr">n</span> is balanced (in terms of parentheses) makes ____ calls to <span class="ltr">push</span> in the worst case.</p>
+    <div class="opts">
+      <label class="opt en"><input type="radio" name="m5" value="A"><span class="k">A</span><span class="ltr">n/2</span></label>
+      <label class="opt en"><input type="radio" name="m5" value="B"><span class="k">B</span><span class="ltr">n</span></label>
+      <label class="opt en"><input type="radio" name="m5" value="C"><span class="k">C</span><span class="ltr">a constant number of</span></label>
+      <label class="opt en"><input type="radio" name="m5" value="D"><span class="k">D</span><span class="ltr">log n</span></label>
+    </div>
+    <div class="fb" id="fb_m5"></div>
+  </article>
+
+  <article class="q">
+    <div class="qh"><span class="num">6</span><span class="marks">0.5</span></div>
+    <p class="qt">What defines a node in a singly-linked list?</p>
+    <div class="opts">
+      <label class="opt en"><input type="radio" name="m6" value="A"><span class="k">A</span><span class="ltr">The data it holds and a pointer to itself.</span></label>
+      <label class="opt en"><input type="radio" name="m6" value="B"><span class="k">B</span><span class="ltr">The data it holds and a pointer to the node after it.</span></label>
+      <label class="opt en"><input type="radio" name="m6" value="C"><span class="k">C</span><span class="ltr">Its position in the list and a pointer to the node preceding it.</span></label>
+      <label class="opt en"><input type="radio" name="m6" value="D"><span class="k">D</span><span class="ltr">None of the previous</span></label>
+    </div>
+    <div class="fb" id="fb_m6"></div>
+  </article>
+
+  <article class="q">
+    <div class="qh"><span class="num">7</span><span class="marks">0.5</span></div>
+    <p class="qt">Which ADT is most appropriate for managing ticket reservations when tickets are limited and requests must be processed in the order they are received?</p>
+    <div class="opts">
+      <label class="opt en"><input type="radio" name="m7" value="A"><span class="k">A</span><span class="ltr">Queues</span></label>
+      <label class="opt en"><input type="radio" name="m7" value="B"><span class="k">B</span><span class="ltr">Stacks</span></label>
+      <label class="opt en"><input type="radio" name="m7" value="C"><span class="k">C</span><span class="ltr">Doubly-linked lists</span></label>
+      <label class="opt en"><input type="radio" name="m7" value="D"><span class="k">D</span><span class="ltr">All the previous</span></label>
+    </div>
+    <div class="fb" id="fb_m7"></div>
+  </article>
+
+  <article class="q">
+    <div class="qh"><span class="num">8</span><span class="marks">0.5</span></div>
+    <p class="qt">Consider an algorithm whose running time depends on one variable <span class="ltr">n</span>. Which case measures the least number of steps the algorithm performs on any input of size <span class="ltr">n</span>?</p>
+    <div class="opts">
+      <label class="opt en"><input type="radio" name="m8" value="A"><span class="k">A</span><span class="ltr">Average case</span></label>
+      <label class="opt en"><input type="radio" name="m8" value="B"><span class="k">B</span><span class="ltr">Worst case</span></label>
+      <label class="opt en"><input type="radio" name="m8" value="C"><span class="k">C</span><span class="ltr">Best case</span></label>
+      <label class="opt en"><input type="radio" name="m8" value="D"><span class="k">D</span><span class="ltr">None of the previous</span></label>
+    </div>
+    <div class="fb" id="fb_m8"></div>
+  </article>
+
+  <article class="q">
+    <div class="qh"><span class="num">9</span><span class="marks">0.5</span></div>
+    <p class="qt">Which of the following is a correct way to declare a function template in <span class="ltr">C++</span>?</p>
+    <div class="opts">
+      <label class="opt en"><input type="radio" name="m9" value="A"><span class="k">A</span><span class="ltr">template &lt;class T&gt; T func(T arg);</span></label>
+      <label class="opt en"><input type="radio" name="m9" value="B"><span class="k">B</span><span class="ltr">template &lt;T&gt; T func(class arg);</span></label>
+      <label class="opt en"><input type="radio" name="m9" value="C"><span class="k">C</span><span class="ltr">template T func(class T arg);</span></label>
+      <label class="opt en"><input type="radio" name="m9" value="D"><span class="k">D</span><span class="ltr">emplate &lt;typename&gt; T func(T arg);</span></label>
+    </div>
+    <p class="fhint">الاختيار <span class="ltr">D</span> في صورة الورقة بيبدأ بـ <span class="ltr">«emplate»</span>.</p>
+    <div class="fb" id="fb_m9"></div>
+  </article>
+
+  <article class="q">
+    <div class="qh"><span class="num">10</span><span class="marks">0.5</span></div>
+    <p class="qt">What is possible in an array but not in a singly-linked list with a tail reference?</p>
+    <div class="opts">
+      <label class="opt en"><input type="radio" name="m10" value="A"><span class="k">A</span><span class="ltr">O(1) access given an index</span></label>
+      <label class="opt en"><input type="radio" name="m10" value="B"><span class="k">B</span><span class="ltr">Dynamic size</span></label>
+      <label class="opt en"><input type="radio" name="m10" value="C"><span class="k">C</span><span class="ltr">O(1) insertion at the first index</span></label>
+      <label class="opt en"><input type="radio" name="m10" value="D"><span class="k">D</span><span class="ltr">All the previous</span></label>
+    </div>
+    <div class="fb" id="fb_m10"></div>
+  </article>
+</section>
+
+<!-- ================= QUESTION 2 ================= -->
+<section class="sec" id="sec2">
+  <div class="sech">
+    <span class="tag">Question 2</span>
+    <h2>Recursion and circular queues</h2>
+    <span class="pts">25 نقطة</span>
+  </div>
+
+  <!-- ---------- A ---------- -->
+  <div class="part">
+    <div class="parth"><h3>A. Recursion</h3><span class="pts">6 نقاط</span></div>
+    <pre><code>int Compute_Sequence(int n) {
+    if (n &lt;= 0) { return 0; }
+    if (n == 1) { return 2; }
+    return n * 2 + Compute_Sequence(n - 3);
+}</code></pre>
+
+    <div class="field" id="f_q2a_n">
+      <div class="flabel"><span>a) اكتب قيمة <span class="ltr">n</span> عند كل نداء لحد ما توصل للـ base case (بالترتيب)</span><span class="p">2 نقطة</span></div>
+      <input type="text" id="q2a_n" dir="ltr" placeholder="8, 5, 2, -1" autocomplete="off" spellcheck="false">
+      <span class="fhint">اكتب الأرقام بس، بالترتيب، من أول نداء لآخر نداء.</span>
+      <div class="fb" id="fb_q2a_n"></div>
+    </div>
+
+    <div class="field" id="f_q2a_back">
+      <div class="flabel"><span>a) القيم اللي رجعت من كل نداء وانت راجع (unwinding)</span><span class="p">1 نقطة</span></div>
+      <input type="text" id="q2a_back" dir="ltr" placeholder="0, 4, 14, 30" autocomplete="off" spellcheck="false">
+      <span class="fhint">القيمة الراجعة من الـ base case، وبعدها قيمة كل نداء وانت طالع.</span>
+      <div class="fb" id="fb_q2a_back"></div>
+    </div>
+
+    <div class="field" id="f_q2a_val">
+      <div class="flabel"><span>b) القيمة اللي بيطبعها <span class="ltr">cout &lt;&lt; Compute_Sequence(8);</span></span><span class="p">2 نقطة</span></div>
+      <input type="text" id="q2a_val" dir="ltr" placeholder="..." autocomplete="off" spellcheck="false">
+      <div class="fb" id="fb_q2a_val"></div>
+    </div>
+
+    <div class="field" id="f_q2a_type">
+      <div class="flabel"><span>c) نوع الـ recursion المستخدم</span><span class="p">1 نقطة</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q2a_type" value="linear"><span class="k">A</span><span>Linear (مش tail)</span></label>
+        <label class="opt"><input type="radio" name="q2a_type" value="tail"><span class="k">B</span><span>Linear + tail</span></label>
+        <label class="opt"><input type="radio" name="q2a_type" value="tree"><span class="k">C</span><span>Tree recursion</span></label>
+        <label class="opt"><input type="radio" name="q2a_type" value="indirect"><span class="k">D</span><span>Indirect recursion</span></label>
+      </div>
+      <div class="fb" id="fb_q2a_type"></div>
+    </div>
+  </div>
+
+  <!-- ---------- B ---------- -->
+  <div class="part">
+    <div class="parth"><h3>B. Circular queue</h3><span class="pts">6 نقاط</span></div>
+    <p class="note">مكتبة جامعية بتستخدم circular queue سعتها 6 طلبة، بـ array اسمها <span class="ltr">students[]</span> ومؤشرين <span class="ltr">front</span> و <span class="ltr">rear</span>. الخلية الفاضية بتتكتب <span class="ltr">_</span>. كمّل الجدول بعد كل عملية، وقول كل عملية نجحت ولا فشلت.</p>
+    <div class="qrow">
+      <div class="rh"><span class="op">Initial state</span><span class="sc">معطى</span></div>
+      <div class="init">students[] = [_, 42, 43, 44, 45, 46] · front = 1 · rear = 5</div>
+    </div>
+    <div id="qrows"></div>
+  </div>
+
+  <!-- ---------- C ---------- -->
+  <div class="part">
+    <div class="parth"><h3>C. Singly-linked list</h3><span class="pts">5 نقاط</span></div>
+    <p class="note">ارسم الليستة الناتجة بعد تنفيذ <span class="ltr">Func_Y</span> على الليستة دي.</p>
+    <pre><code>Head -&gt; 12 -&gt; 25 -&gt; 8 -&gt; 40 -&gt; 6 -&gt; NULL</code></pre>
+    <pre><code>class Node {
+    int data;
+    Node* next;
+
+    Node(int value) {
+        data = value;
+        next = NULL;
+    }
+};</code></pre>
+    <pre><code>void Func_Y(Node*&amp; head) {
+    Node* current = head;
+
+    while (current-&gt;next-&gt;next != NULL) {
+        current = current-&gt;next;
+    }
+
+    Node* temp = current-&gt;next;
+    current-&gt;next = NULL;
+    temp-&gt;next = head;
+    head = temp;
+}</code></pre>
+    <div class="field" id="f_q2c">
+      <div class="flabel"><span>الليستة الناتجة (من الـ Head)</span><span class="p">5 نقطة</span></div>
+      <input type="text" id="q2c" dir="ltr" placeholder="Head -> ... -> NULL" autocomplete="off" spellcheck="false">
+      <span class="fhint">اكتب القيم بالترتيب من الـ Head، وياريت تكتب <span class="ltr">NULL</span> في الآخر.</span>
+      <div class="fb" id="fb_q2c"></div>
+    </div>
+  </div>
+
+  <!-- ---------- D ---------- -->
+  <div class="part">
+    <div class="parth"><h3>D. Stack tracing</h3><span class="pts">5 نقاط</span></div>
+    <pre><code>int[] values = {1, 3, 5, 7, 9, 11, 13, 15, 17, 19};
+Stack&lt;Integer&gt; s = new Stack&lt;Integer&gt;();
+for (int i = 0; i &lt; values.length; i++)
+    s.push(values[i]);
+
+int n = 25;
+for (int i = 0; i &lt; 4; i++) {
+    n += s.pop();
+}
+for (int i = 0; i &lt; 2; i++) {
+    n -= s.pop();
+}</code></pre>
+
+    <div class="field" id="f_q2d_s1">
+      <div class="flabel"><span>1) الـ stack بعد الـ loop الأول (push كل القيم) — من الـ top</span><span class="p">1 نقطة</span></div>
+      <input type="text" id="q2d_s1" dir="ltr" placeholder="19, 17, 15, ..." autocomplete="off" spellcheck="false">
+      <div class="fb" id="fb_q2d_s1"></div>
+    </div>
+    <div class="field" id="f_q2d_s2">
+      <div class="flabel"><span>1) الـ stack بعد الـ loop التاني (4 pops) — من الـ top</span><span class="p">1 نقطة</span></div>
+      <input type="text" id="q2d_s2" dir="ltr" placeholder="..." autocomplete="off" spellcheck="false">
+      <div class="fb" id="fb_q2d_s2"></div>
+    </div>
+    <div class="field" id="f_q2d_s3">
+      <div class="flabel"><span>1) الـ stack بعد الـ loop التالت (2 pops) — من الـ top</span><span class="p">1 نقطة</span></div>
+      <input type="text" id="q2d_s3" dir="ltr" placeholder="..." autocomplete="off" spellcheck="false">
+      <div class="fb" id="fb_q2d_s3"></div>
+    </div>
+    <div class="field" id="f_q2d_nseq">
+      <div class="flabel"><span>2) قيمة <span class="ltr">n</span> بعد كل iteration في الـ loops اللي بتغيّرها</span><span class="p">1 نقطة</span></div>
+      <input type="text" id="q2d_nseq" dir="ltr" placeholder="25, 44, 61, ..." autocomplete="off" spellcheck="false">
+      <span class="fhint">ابدأ من <span class="ltr">25</span> (قبل الـ loops) وبعدين القيمة بعد كل pop.</span>
+      <div class="fb" id="fb_q2d_nseq"></div>
+    </div>
+    <div class="field" id="f_q2d_n">
+      <div class="flabel"><span>2) القيمة النهائية لـ <span class="ltr">n</span></span><span class="p">1 نقطة</span></div>
+      <input type="text" id="q2d_n" dir="ltr" placeholder="..." autocomplete="off" spellcheck="false">
+      <div class="fb" id="fb_q2d_n"></div>
+    </div>
+  </div>
+
+  <!-- ---------- E ---------- -->
+  <div class="part">
+    <div class="parth"><h3>E. Program output</h3><span class="pts">3 نقاط</span></div>
+    <p class="note">إيه الـ output بتاع البرنامج ده؟</p>
+    <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+template &lt;class T, class U, class V = int&gt;
+class My_Class {
+    T x;
+    U y;
+    V z;
+
+public:
+    My_Class(T t, U u, V v) {
+        x = t;
+        y = u;
+        z = v;
+    }
+
+     void print() {
+         cout &lt;&lt; x &lt;&lt; ", " &lt;&lt; y &lt;&lt; ", " &lt;&lt; z &lt;&lt; endl;
+     }
+};
+
+int main() {
+    My_Class&lt;int, int, char&gt; a(1, 2, 'a');
+    My_Class&lt;double, double&gt; b(1, 2, 3);
+    a.print();
+    b.print();
+    return 0;
+}</code></pre>
+    <div class="field" id="f_q2e">
+      <div class="flabel"><span>Output</span><span class="p">3 نقطة</span></div>
+      <textarea id="q2e" dir="ltr" rows="3" placeholder="سطر ورا سطر" spellcheck="false"></textarea>
+      <span class="fhint">اكتب كل سطر لوحده. الفواصل والمسافات زي ما هي في الـ <span class="ltr">cout</span>.</span>
+      <div class="fb" id="fb_q2e"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULT ================= -->
+<section id="result">
+  <div class="scorecard">
+    <div class="big" id="scoreBig" dir="ltr">0 <small>/ 30</small></div>
+    <div class="pct" id="scorePct"></div>
+    <div class="verdict" id="verdict"></div>
+    <div class="bars" id="bars"></div>
+    <div class="miss" id="miss"></div>
+  </div>
+</section>
+
+<footer>أسئلة ورقة الميدتيرم · الشرح من أوراق المراجعة · الحل كله في المتصفح، مفيش حاجة بتتبعت لحد.</footer>
+</div>
+
+<div class="dock">
+  <div class="in">
+    <div style="flex:1">
+      <div class="prog" id="prog">لسه مبدأ</div>
+    </div>
+  </div>
+  <div class="in" style="margin-top:6px">
+    <button class="btn" id="submitBtn">صحّح الإجابات</button>
+    <button class="btn ghost" id="resetBtn">مسح</button>
+  </div>
+</div>
+<script>
+/* ============================================================
+   CSAI201 · Midterm — answer key + tolerant grader
+   ============================================================ */
+
+/* ---------- the paper's circular-queue table (model answers) ---------- */
+const QROWS = [
+  {op:'Dequeue()',    arr:['_','_','43','44','45','46'], front:2, rear:5, st:'ok',
+   why:'front ≠ rear، فـ [[front=(1+1)%6=2]]، واللي خرج هو 42.'},
+  {op:'Enqueue(47)',  arr:['47','_','43','44','45','46'], front:2, rear:0, st:'ok',
+   why:'IsFull؟ [[(5+1)%6=0]] ≠ 2 لأ. فـ [[rear=0]] (أول لفة) و47 اتكتبت في الخلية 0.'},
+  {op:'Enqueue(48)',  arr:['47','48','43','44','45','46'], front:2, rear:1, st:'ok',
+   why:'[[(0+1)%6=1]] ≠ 2، فـ [[rear=1]] و48 في الخلية 1. بعدها [[(1+1)%6=2 = front]]، يعني الـ queue بقى full.'},
+  {op:'Dequeue()',    arr:['47','48','_','44','45','46'], front:3, rear:1, st:'ok',
+   why:'front ≠ rear، فـ [[front=(2+1)%6=3]]، واللي خرج هو 43.'},
+  {op:'Enqueue(49)',  arr:['47','48','49','44','45','46'], front:3, rear:2, st:'ok',
+   why:'[[(1+1)%6=2]] ≠ 3، فـ [[rear=2]]، و49 كتبت فوق الخلية اللي كانت فيها 43.'},
+  {op:'Enqueue(50)',  arr:['47','48','49','44','45','46'], front:3, rear:2, st:'no',
+   why:'IsFull: [[(2+1)%6=3 = front]]، فالعملية فشلت وطبعت Queue is Full، ومفيش أي تغيير.'}
+];
+
+/* ---------- answer key: Question 1 ---------- */
+const SPEC = {
+  m1:{sec:'q1',label:'سؤال 1 · رقم 1',pts:.5,kind:'mcq',ans:'C',
+    why:'حذف آخر عنصر في singly list من غير tail: لازم توصل للـ node اللي قبل الأخيرة عشان تخلّي next بتاعتها NULL، ومفيش عندك غير الـ head، فبتمشي واحد واحد ⇒ O(n). حتى مع tail الحذف من الآخر بيفضل O(n)؛ اللي بيبقى O(1) هو الإدخال في الآخر.'},
+  m2:{sec:'q1',label:'سؤال 1 · رقم 2',pts:.5,kind:'mcq',ans:'A',
+    why:'الـ array بيوصل للـ index في O(1)، فالـ replace(i) بياخد O(1). أي list (singly أو doubly) لازم تعمل traversal للـ position ⇒ O(n).'},
+  m3:{sec:'q1',label:'سؤال 1 · رقم 3',pts:.5,kind:'mcq',ans:'D',
+    why:'push و pop و peek كلهم بيتعاملوا مع الـ top بس ⇒ O(1) في الـ worst case، فمفيش واحدة «أكتر من O(1)».'},
+  m4:{sec:'q1',label:'سؤال 1 · رقم 4',pts:.5,kind:'mcq',ans:'B',
+    why:'امشي سطر سطر: [[push(10) · push(20) · pop · peek · push(40) · push(20) · peek · peek · pop]]. الباقي 40 فوق و10 تحته، والورقة بتكتب الـ top الأول.'},
+  m5:{sec:'q1',label:'سؤال 1 · رقم 5',pts:.5,kind:'mcq',ans:'B',
+    why:'كل ( بتعمل push وكل ) بتعمل pop. أسوأ حالة = الـ string كله أقواس فتح ⇒ n نداء push. الـ n/2 دي لو فكرت في الأقواس كأزواج.'},
+  m6:{sec:'q1',label:'سؤال 1 · رقم 6',pts:.5,kind:'mcq',ans:'B',
+    why:'الـ node في singly list = data + pointer للـ node اللي بعده (next). اللي بيشاور على اللي قبله ده الـ doubly list.'},
+  m7:{sec:'q1',label:'سؤال 1 · رقم 7',pts:.5,kind:'mcq',ans:'A',
+    why:'الشرط FIFO: الطلبات بتتنفّذ بترتيب وصولها ⇒ Queue. الـ stack بيقلب الترتيب، و«All the previous» غلط لأن B وC مش بيحققوا الشرط.'},
+  m8:{sec:'q1',label:'سؤال 1 · رقم 8',pts:.5,kind:'mcq',ans:'C',
+    why:'best case = أقل عدد خطوات على أي input، worst = أكبر عدد، average = المتوسط. الحالة بتغيّر الـ constant مش الـ class.'},
+  m9:{sec:'q1',label:'سؤال 1 · رقم 9',pts:.5,kind:'mcq',ans:'A',
+    why:'الشكل الصح: [[template <class T>]] وبعدها return type وبعدها اسم الدالة وparameter من نوع T. في B الـ T من غير class/typename وكمان [[class arg]]؛ في C مفيش أقواس زاوية خالص؛ في D الكلمة نفسها ناقصة حرف.'},
+  m10:{sec:'q1',label:'سؤال 1 · رقم 10',pts:.5,kind:'mcq',ans:'A',
+    why:'الـ array عنده random access بالـ index في O(1)، والـ linked list لأ. dynamic size والإدخال في الأول بـ O(1) الاتنين متاحين في الـ linked list، فمش هما الإجابة.'}
+};
+
+/* ---------- answer key: Question 2 ---------- */
+Object.assign(SPEC, {
+  q2a_n:{sec:'q2a',label:'Q2.A (a) · قيمة n عند كل نداء',pts:2,kind:'subseq',ans:[8,5,2,-1],
+    ansText:'8 → 5 → 2 → -1',
+    why:'الـ step هو [[n-3]]، فالمسار [[8 → 5 → 2 → -1]]. الـ base case اللي اتنفذ هو [[n <= 0]] (مش [[n == 1]])، لأن -1 مش 1. لازم تنزل بالأرقام لحد ما تقف.'},
+  q2a_back:{sec:'q2a',label:'Q2.A (a) · القيم وانت راجع',pts:1,kind:'set',ans:[0,4,14,30],
+    ansText:'CS(-1)=0 · CS(2)=4 · CS(5)=14 · CS(8)=30',
+    why:'الرجوع من تحت لفوق: [[CS(-1)=0 · CS(2)=2*2+0=4 · CS(5)=5*2+4=14 · CS(8)=8*2+14=30]]. الدرجة بتتقسم على النزول والرجوع، وكتير بيوقف عند الـ base case ويسيب الـ unwinding.'},
+  q2a_val:{sec:'q2a',label:'Q2.A (b) · القيمة المطبوعة',pts:2,kind:'num',ans:30,ansText:'30',
+    why:'[[cout << Compute_Sequence(8);]] بيطبع 30.'},
+  q2a_type:{sec:'q2a',label:'Q2.A (c) · نوع الـ recursion',pts:1,kind:'choice',ans:'linear',ansText:'Linear (مش tail)',
+    why:'نداء واحد بس في الـ body ⇒ linear. ومش tail لأن بعد النداء فيه [[n * 2 +]]، يعني الحساب مستني النداء يرجع.'},
+
+  q2c:{sec:'q2c',label:'Q2.C · الليستة الناتجة',pts:5,kind:'subseq',ans:[6,12,25,8,40],
+    ansText:'Head → 6 → 12 → 25 → 8 → 40 → NULL',
+    why:'الـ loop بتقف عند 40 (اللي قبل الأخيرة)، فـ 6 (الأخيرة) بتتفصل وتتحط في الأول: [[Head → 6 → 12 → 25 → 8 → 40 → NULL]].'},
+
+  q2d_s1:{sec:'q2d',label:'Q2.D (1) · الـ stack بعد الـ push كله',pts:1,kind:'stacklist',ans:[19,17,15,13,11,9,7,5,3,1],
+    ansText:'top → 19 17 15 13 11 9 7 5 3 1',
+    why:'بعد ما كل القيم اتدفعت، الـ top هو 19 (آخر واحد دخل). من فوق لتحت: 19 17 15 13 11 9 7 5 3 1.'},
+  q2d_s2:{sec:'q2d',label:'Q2.D (1) · بعد الـ 4 pops',pts:1,kind:'stacklist',ans:[11,9,7,5,3,1],
+    ansText:'top → 11 9 7 5 3 1',
+    why:'الـ 4 pops شالوا 19، 17، 15، 13. الـ top بقى 11.'},
+  q2d_s3:{sec:'q2d',label:'Q2.D (1) · بعد الـ 2 pops',pts:1,kind:'stacklist',ans:[7,5,3,1],
+    ansText:'top → 7 5 3 1',
+    why:'الـ 2 pops شالوا 11 و9. فضل 7 5 3 1 والـ top = 7.'},
+  q2d_nseq:{sec:'q2d',label:'Q2.D (2) · n بعد كل iteration',pts:1,kind:'subseq',ans:[25,44,61,76,89,78,69],
+    ansText:'25 → 44 → 61 → 76 → 89 → 78 → 69',
+    why:'[[25 +19=44 · +17=61 · +15=76 · +13=89 · −11=78 · −9=69]].'},
+  q2d_n:{sec:'q2d',label:'Q2.D (2) · القيمة النهائية لـ n',pts:1,kind:'num',ans:69,ansText:'69',
+    why:'الأربع pops الأولانيين جمعوا [[19+17+15+13=64]] فبقى 89، والاتنين اللي بعدهم طرحوا [[11+9=20]] فبقى 69.'},
+
+  q2e:{sec:'q2e',label:'Q2.E · الـ Output',pts:3,kind:'tokens',
+    ans:['1','2','a','1','2','3'],ansText:'1, 2, a / 1, 2, 3',
+    why:'الـ object a نوعه [[<int,int,char>]] فحرف a بيتطبع a مش 97. والـ object b نوعه [[<double,double>]] فـ V = int (الـ default) وبيتطبع 3 مش 3.0، و1 و2 بيتطبعوا 1 و 2 مش 1.0 و 2.0. عدد السطور = عدد نداءات cout وبالترتيب.'}
+});
+
+const SECS = [
+  {id:'q1', name:'Q1 · MCQ', max:5},
+  {id:'q2a',name:'Q2.A · Recursion', max:6},
+  {id:'q2b',name:'Q2.B · Circular queue', max:6},
+  {id:'q2c',name:'Q2.C · Linked list', max:5},
+  {id:'q2d',name:'Q2.D · Stack tracing', max:5},
+  {id:'q2e',name:'Q2.E · Output', max:3}
+];
+const TOTAL = 30;
+
+/* ---------- fill in readable answer text for the multiple-choice items ---------- */
+for(const key of Object.keys(SPEC)){
+  const sp = SPEC[key];
+  if((sp.kind === 'mcq' || sp.kind === 'choice') && !sp.ansText){
+    const el = document.querySelector('input[name="' + key + '"][value="' + sp.ans + '"]');
+    const lab = el ? el.closest('label') : null;
+    let txt = '';
+    if(lab){
+      const tEl = lab.querySelector('.ltr');
+      const kEl = lab.querySelector('.k');
+      txt = tEl ? tEl.innerText : lab.innerText.replace(kEl ? kEl.innerText : '', '');
+    }
+    sp.ansText = sp.ans + ' · ' + txt.replace(/\s+/g, ' ').trim();
+  }
+}
+
+/* ---------- build the six queue rows ---------- */
+const qwrap = document.getElementById('qrows');
+QROWS.forEach((r,i)=>{
+  const n = i+1;
+  const d = document.createElement('div');
+  d.className = 'qrow';
+  d.innerHTML =
+    '<div class="rh"><span class="rn">' + n + ')</span><span class="op" dir="ltr">' + r.op + '</span><span class="sc">1 نقطة</span></div>' +
+    '<div class="field" style="margin:0 0 2px">' +
+      '<span class="lab"><span dir="ltr">students[]</span></span>' +
+      '<input type="text" id="qb' + n + '_arr" dir="ltr" placeholder="[_, _, 43, 44, 45, 46]" autocomplete="off" spellcheck="false">' +
+    '</div>' +
+    '<div class="grid3">' +
+      '<div><span class="lab">Front</span><input type="text" id="qb' + n + '_front" dir="ltr" inputmode="numeric" placeholder="?" autocomplete="off"></div>' +
+      '<div><span class="lab">Rear</span><input type="text" id="qb' + n + '_rear" dir="ltr" inputmode="numeric" placeholder="?" autocomplete="off"></div>' +
+      '<div class="st"><span class="lab">Status</span><select id="qb' + n + '_st">' +
+        '<option value="">—</option><option value="ok">نجحت</option><option value="no">فشلت</option>' +
+      '</select></div>' +
+    '</div>' +
+    '<div class="fb" id="fb_qb' + n + '"></div>';
+  qwrap.appendChild(d);
+});
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const clean = s => String(s==null?'':s).replace(/[–—−]/g,'-');
+
+function numsOf(s){
+  const m = clean(s).match(/-?\d+/g);
+  return m ? m.map(Number) : [];
+}
+function isSubseq(exp, got){
+  let i = 0;
+  for(const g of got){ if(i < exp.length && g === exp[i]) i++; }
+  return i === exp.length;
+}
+function sameList(a,b){
+  return a.length === b.length && a.every((v,i)=>v === b[i]);
+}
+function arrTokens(s){
+  let t = clean(s).replace(/[\[\]]/g,'').replace(/[،;]/g,',');
+  if(!t.trim()) return [];
+  const parts = t.includes(',') ? t.split(',') : t.split(/\s+/);
+  return parts.map(p=>{
+    p = p.trim().toLowerCase();
+    if(p === '' || p === '_' || p === '-' || p === 'empty' || p === 'فاضي' || p === 'null' || p === '?') return '_';
+    return p.replace(/^0+(?=\d)/,'');
+  });
+}
+function tokList(s){
+  return clean(s).toLowerCase().replace(/[،؛]/g,',')
+    .split(/[,\s\n]+/)
+    .map(x=>x.replace(/^["'`]+|["'`]+$/g,''))
+    .filter(Boolean);
+}
+function numEq(s, n){
+  const v = numsOf(s);
+  return v.length === 1 && v[0] === n;
+}
+
+/* ---------- grading ---------- */
+function gradeAll(){
+  const out = {};
+  for(const key of Object.keys(SPEC)){
+    const sp = SPEC[key];
+    let ok = false, given = '';
+    if(sp.kind === 'mcq' || sp.kind === 'choice'){
+      const el = document.querySelector('input[name="' + key + '"]:checked');
+      given = el ? el.value : '';
+      ok = given === sp.ans;
+    } else if(sp.kind === 'subseq'){
+      given = $(key).value.trim();
+      const v = numsOf(given);
+      ok = v.length > 0 && isSubseq(sp.ans, v);
+    } else if(sp.kind === 'set'){
+      given = $(key).value.trim();
+      const v = new Set(numsOf(given));
+      ok = sp.ans.every(x => v.has(x));
+    } else if(sp.kind === 'num'){
+      given = $(key).value.trim();
+      ok = numEq(given, sp.ans);
+    } else if(sp.kind === 'stacklist'){
+      given = $(key).value.trim();
+      const v = numsOf(given);
+      ok = v.length > 0 && (sameList(sp.ans, v) || sameList(sp.ans.slice().reverse(), v));
+    } else if(sp.kind === 'tokens'){
+      given = $(key).value.trim();
+      ok = sameList(sp.ans, tokList(given));
+    }
+    out[key] = {earned: ok ? sp.pts : 0, ok: ok, given: given};
+  }
+
+  QROWS.forEach((r,i)=>{
+    const n = i+1, key = 'qb' + n;
+    const arrOk = sameList(r.arr, arrTokens($(key + '_arr').value));
+    const fOk = numEq($(key + '_front').value, r.front);
+    const rOk = numEq($(key + '_rear').value, r.rear);
+    const sOk = $(key + '_st').value === r.st;
+    const earned = (arrOk ? .4 : 0) + (fOk ? .2 : 0) + (rOk ? .2 : 0) + (sOk ? .2 : 0);
+    out[key] = {earned: Math.round(earned * 100) / 100, ok: earned >= 1,
+                given: '', parts: {arrOk: arrOk, fOk: fOk, rOk: rOk, sOk: sOk}};
+  });
+
+  return out;
+}
+
+/* ---------- escaping ---------- */
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/\n/g,'<br>');
+}
+const fmtPts = x => String(Math.round(x * 100) / 100);
+/* text with [[...]] segments rendered as LTR code boxes */
+function rich(s){
+  return esc(s).replace(/\[\[([\s\S]+?)\]\]/g,
+    '<span class="fx" dir="ltr">$1</span>');
+}
+
+/* ---------- per-question feedback ---------- */
+function renderFeedback(res){
+  for(const key of Object.keys(SPEC)){
+    const sp = SPEC[key], r = res[key];
+    const box = $('fb_' + key);
+    if(!box) continue;
+    box.className = 'fb show ' + (r.ok ? 'good' : 'bad');
+    let html = '<div class="earn">' + fmtPts(r.earned) + ' / ' + sp.pts + '</div>';
+    html += r.ok ? '<div>صح ✓</div>' : '<div>غلط ✗</div>';
+    if(!r.ok && r.given) html += '<div class="row"><span class="k">إجابتك:</span><span class="v">' + esc(r.given) + '</span></div>';
+    html += '<div class="row"><span class="k">الصح:</span><span class="v">' + esc(sp.ansText) + '</span></div>';
+    html += '<div class="why">' + rich(sp.why) + '</div>';
+    box.innerHTML = html;
+
+    const field = $('f_' + key);
+    if(field){ field.classList.remove('ok','no'); field.classList.add(r.ok ? 'ok' : 'no'); }
+
+    if(sp.kind === 'mcq' || sp.kind === 'choice'){
+      document.querySelectorAll('input[name="' + key + '"]').forEach(inp=>{
+        const lab = inp.closest('label');
+        lab.classList.remove('correct','wrong');
+        if(inp.value === sp.ans) lab.classList.add('correct');
+        else if(inp.checked) lab.classList.add('wrong');
+      });
+    }
+  }
+
+  QROWS.forEach((r,i)=>{
+    const key = 'qb' + (i+1), res2 = res[key], p = res2.parts;
+    const box = $('fb_' + key);
+    box.className = 'fb show ' + (res2.ok ? 'good' : 'bad');
+    let html = '<div class="earn">' + fmtPts(res2.earned) + ' / 1</div>';
+    html += res2.ok ? '<div>صح ✓</div>' : '<div>غلط ✗</div>';
+    html += '<div class="row"><span class="k">الصح:</span><span class="v">[' + r.arr.join(', ') +
+            '] · front=' + r.front + ' · rear=' + r.rear + ' · ' + (r.st === 'ok' ? 'نجحت' : 'فشلت') + '</span></div>';
+    if(!res2.ok){
+      const miss = [];
+      if(!p.arrOk) miss.push('الـ array');
+      if(!p.fOk) miss.push('front');
+      if(!p.rOk) miss.push('rear');
+      if(!p.sOk) miss.push('status');
+      html += '<div class="row"><span class="k">اللي ناقص:</span><span class="v">' + miss.join(' · ') + '</span></div>';
+    }
+    html += '<div class="why">' + rich(r.why) + '</div>';
+    box.innerHTML = html;
+  });
+}
+
+/* ---------- score screen ---------- */
+function renderScore(res){
+  let total = 0;
+  const secGot = {};
+  SECS.forEach(s => secGot[s.id] = 0);
+
+  for(const key of Object.keys(SPEC)){
+    total += res[key].earned;
+    secGot[SPEC[key].sec] += res[key].earned;
+  }
+  QROWS.forEach((r,i)=>{
+    const e = res['qb' + (i+1)].earned;
+    secGot.q2b += e;
+    total += e;
+  });
+
+  total = Math.round(total * 100) / 100;
+
+  $('scoreBig').innerHTML = fmtPts(total) + ' <small>/ ' + TOTAL + '</small>';
+  const pct = Math.round(total / TOTAL * 100);
+  $('scorePct').textContent = pct + '%';
+
+  let verdict;
+  if(total >= 27) verdict = 'جاهز. لو ده مستواك بكرة، الدرجة عالية.';
+  else if(total >= 22) verdict = 'كويس جدًا. راجع الغلطات اللي تحت وخد الدرجة الكاملة.';
+  else if(total >= 15) verdict = 'في أساس سليم، بس فيه حاجات لازم تتظبط قبل بكرة.';
+  else verdict = 'لازم ترجع للأوراق. الغلطات اللي تحت هي اللي هتفرق.';
+  $('verdict').textContent = verdict;
+
+  let bars = '';
+  SECS.forEach(s=>{
+    const got = Math.round(secGot[s.id] * 100) / 100;
+    const w = Math.max(0, Math.min(100, got / s.max * 100));
+    bars += '<div class="bar"><span>' + s.name + '</span><span>' + fmtPts(got) + ' / ' + s.max + '</span>' +
+            '<div class="track' + (w < 50 ? ' low' : '') + '"><i style="width:' + w + '%"></i></div></div>';
+  });
+  $('bars').innerHTML = bars;
+
+  const misses = [];
+  for(const key of Object.keys(SPEC)){
+    if(!res[key].ok) misses.push('<li><span class="lbl">' + SPEC[key].label + '</span>' +
+      '<span class="why"><span class="v" dir="ltr">' + esc(SPEC[key].ansText) + '</span> — ' + rich(SPEC[key].why) + '</span></li>');
+  }
+  QROWS.forEach((r,i)=>{
+    const key = 'qb' + (i+1);
+    if(!res[key].ok) misses.push('<li><span class="lbl">Q2.B · ' + r.op + '</span>' +
+      '<span class="why"><span class="v" dir="ltr">[' + r.arr.join(', ') + '] · front=' + r.front +
+      ' · rear=' + r.rear + '</span> — ' + (r.st === 'ok' ? 'نجحت' : 'فشلت') + ' — ' + rich(r.why) + '</span></li>');
+  });
+
+  $('miss').innerHTML = misses.length
+    ? '<h4>اللي غلط (' + misses.length + ')</h4><ol>' + misses.join('') + '</ol>'
+    : '<h4 style="color:#b6f0d5">مفيش ولا غلطة. الدرجة كاملة.</h4>';
+
+  $('result').classList.add('show');
+  $('result').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ---------- progress ---------- */
+const TYPED = Object.keys(SPEC).filter(k => SPEC[k].kind !== 'mcq' && SPEC[k].kind !== 'choice');
+const TOTAL_ITEMS = 10 + TYPED.length + 1 + QROWS.length;
+
+function answeredCount(){
+  let n = 0;
+  for(let i = 1; i <= 10; i++){
+    if(document.querySelector('input[name="m' + i + '"]:checked')) n++;
+  }
+  TYPED.forEach(k => { if($(k).value.trim()) n++; });
+  if(document.querySelector('input[name="q2a_type"]:checked')) n++;
+  QROWS.forEach((r,i)=>{
+    const key = 'qb' + (i+1);
+    const any = $(key + '_arr').value.trim() || $(key + '_front').value.trim() ||
+                $(key + '_rear').value.trim() || $(key + '_st').value;
+    if(any) n++;
+  });
+  return n;
+}
+function updateProg(){
+  const a = answeredCount();
+  $('prog').innerHTML = 'جاوبت <b>' + a + '</b> من <b>' + TOTAL_ITEMS + '</b>';
+}
+
+/* ---------- persistence ---------- */
+const KEY = 'csai201-midterm-v1';
+function save(){
+  const d = {};
+  document.querySelectorAll('input[type=text],textarea,select').forEach(el=>{
+    if(el.id) d[el.id] = el.value;
+  });
+  document.querySelectorAll('input[type=radio]').forEach(el=>{
+    if(el.checked) d['radio:' + el.name] = el.value;
+  });
+  try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){}
+}
+function load(){
+  let d = null;
+  try{ d = JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){}
+  if(!d) return;
+  Object.keys(d).forEach(k=>{
+    if(k.indexOf('radio:') === 0){
+      const name = k.slice(6);
+      const el = document.querySelector('input[name="' + name + '"][value="' + d[k] + '"]');
+      if(el) el.checked = true;
+    } else {
+      const el = $(k);
+      if(el) el.value = d[k];
+    }
+  });
+}
+
+/* ---------- events ---------- */
+document.addEventListener('input', e=>{
+  if(e.target.matches('input,textarea,select')){ save(); updateProg(); }
+});
+document.addEventListener('change', e=>{
+  if(e.target.matches('input,textarea,select')){ save(); updateProg(); }
+});
+
+$('submitBtn').addEventListener('click', ()=>{
+  const a = answeredCount();
+  if(a < TOTAL_ITEMS){
+    const ok = confirm('لسه فاضل ' + (TOTAL_ITEMS - a) + ' سؤال مش مجاوب. تسلّم كده وتشوف الدرجة؟');
+    if(!ok) return;
+  }
+  const res = gradeAll();
+  renderFeedback(res);
+  renderScore(res);
+  updateProg();
+  $('submitBtn').textContent = 'صحّح تاني';
+});
+
+$('resetBtn').addEventListener('click', ()=>{
+  if(!confirm('تمسح كل الإجابات وتبدأ من الأول؟')) return;
+  document.querySelectorAll('input[type=text],textarea').forEach(el=>{ el.value = ''; });
+  document.querySelectorAll('select').forEach(el=>{ el.value = ''; });
+  document.querySelectorAll('input[type=radio]').forEach(el=>{ el.checked = false; });
+  document.querySelectorAll('.fb').forEach(el=>{ el.className = 'fb'; el.innerHTML = ''; });
+  document.querySelectorAll('.field').forEach(el=>el.classList.remove('ok','no'));
+  document.querySelectorAll('.opt').forEach(el=>el.classList.remove('correct','wrong'));
+  $('result').classList.remove('show');
+  $('submitBtn').textContent = 'صحّح الإجابات';
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  updateProg();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+load();
+updateProg();
+</script>
